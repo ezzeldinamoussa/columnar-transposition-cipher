@@ -3,17 +3,6 @@
   index.html: page layout for the Columnar Transposition Cipher app.
   Loads style.css, cipher.js, then app.js.
   Owner: Dorcas
-
-  Element IDs used by app.js:
-    mode-keyword, mode-fixed  radio buttons, name="mode", values "keyword" / "fixed"
-    message                   textarea for the input message
-    keyword-group, keyword    keyword wrapper + text input
-    columns-group, columns    columns wrapper + number input
-    encrypt-btn, decrypt-btn  action buttons
-    output                    read-only result box
-    copy-btn                  copies the result
-    error                     error / hint line (hidden while empty)
-  Toggle the "hidden" class on keyword-group / columns-group when the mode changes.
 -->
 <html lang="en">
 <head>
@@ -35,7 +24,7 @@
     <section class="settings" aria-label="Settings">
       <fieldset class="field">
         <legend class="label">Mode</legend>
-        <div class="segmented" role="radiogroup">
+        <div class="segmented">
           <input type="radio" id="mode-keyword" name="mode" value="keyword" checked>
           <label for="mode-keyword">Keyword</label>
           <input type="radio" id="mode-fixed" name="mode" value="fixed">
@@ -68,7 +57,7 @@
         </div>
       </div>
 
-      <div class="pane pane-result">
+      <div class="pane">
         <div class="pane-header">
           <label class="label" for="output">Result</label>
           <button type="button" id="copy-btn" class="btn-link">Copy</button>
@@ -77,7 +66,7 @@
       </div>
     </section>
 
-    <p id="error" class="error" role="alert" aria-live="polite"></p>
+    <p id="error" class="error" role="alert"></p>
   </main>
 
   <footer class="page-footer">

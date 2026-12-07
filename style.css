@@ -2,9 +2,7 @@
   style.css: styling for the Columnar Transposition Cipher app.
   Owner: Dorcas
 
-  Look: a cipher worked out on graph paper. Dark ink for structure,
-  cobalt "pen" blue for actions and results, yellow highlighter for the
-  one thing users must not miss (the _ rule).
+  Graph-paper theme. Colors are defined in :root.
 */
 
 :root {
@@ -198,7 +196,7 @@ textarea:focus {
   box-shadow: 0 0 0 3px var(--pen-soft);
 }
 
-/* Result: the answer, so it gets the pen colour */
+/* Result box */
 #output {
   background: var(--pen-soft);
   border-color: transparent;
