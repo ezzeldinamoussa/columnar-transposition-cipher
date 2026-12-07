@@ -5,7 +5,7 @@ Group project for CSC 38000 (Computer Security), The City College of New York.
 
 **Team:** Ezzeldin Moussa, Dorcas Bwenge Gaju, Sharmin Zaman
 
-**Live demo:** _link coming soon_
+**Live demo:** https://ezzeldinamoussa.github.io/columnar-transposition-cipher/
 
 ## How it works
 
@@ -21,10 +21,13 @@ No padding is added: the last row is left short, and decryption uses the message
 
 1. Pick a mode.
 2. Type your message.
-3. Enter a keyword (keyword mode) or a number of columns (fixed mode).
+3. Enter a keyword (keyword mode: at least 2 letters A–Z; other characters are ignored)
+   or a number of columns (fixed mode: at least 2, and fewer than the number of characters in the message).
 4. Click **Encrypt** or **Decrypt**.
 
-Note: `_` stands for a space, so it can't be used as a regular character in messages.
+Note: `_` stands for a space, so it can't be used in a message you encrypt.
+If your settings would leave the message unchanged (for example, as many columns as characters),
+the app shows an error instead of a result.
 
 ## Run locally
 
