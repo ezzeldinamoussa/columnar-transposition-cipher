@@ -1,5 +1,90 @@
+<!DOCTYPE html>
 <!--
   index.html: page layout for the Columnar Transposition Cipher app.
   Loads style.css, cipher.js, then app.js.
   Owner: Dorcas
+
+  Element IDs used by app.js:
+    mode-keyword, mode-fixed  radio buttons, name="mode", values "keyword" / "fixed"
+    message                   textarea for the input message
+    keyword-group, keyword    keyword wrapper + text input
+    columns-group, columns    columns wrapper + number input
+    encrypt-btn, decrypt-btn  action buttons
+    output                    read-only result box
+    copy-btn                  copies the result
+    error                     error / hint line (hidden while empty)
+  Toggle the "hidden" class on keyword-group / columns-group when the mode changes.
 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Columnar Transposition Cipher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Columnar Transposition Cipher</h1>
+    <p class="lede">Write the message in rows, then read it out column by column. Every letter stays; only the order changes.</p>
+  </header>
+
+  <main class="tool">
+    <section class="settings" aria-label="Settings">
+      <fieldset class="field">
+        <legend class="label">Mode</legend>
+        <div class="segmented" role="radiogroup">
+          <input type="radio" id="mode-keyword" name="mode" value="keyword" checked>
+          <label for="mode-keyword">Keyword</label>
+          <input type="radio" id="mode-fixed" name="mode" value="fixed">
+          <label for="mode-fixed">Fixed columns</label>
+        </div>
+      </fieldset>
+
+      <div class="field" id="keyword-group">
+        <label class="label" for="keyword">Keyword</label>
+        <input type="text" id="keyword" placeholder="For example, ZEBRAS" autocomplete="off" spellcheck="false">
+        <p class="hint">One column per letter, read in alphabetical order.</p>
+      </div>
+
+      <div class="field hidden" id="columns-group">
+        <label class="label" for="columns">Number of columns</label>
+        <input type="number" id="columns" min="2" value="4">
+        <p class="hint">Columns are read left to right. Use 2 or more.</p>
+      </div>
+    </section>
+
+    <section class="panes">
+      <div class="pane">
+        <label class="label" for="message">Message</label>
+        <textarea id="message" rows="7" spellcheck="false"
+                  placeholder="Type a message to encrypt, or paste one to decrypt"></textarea>
+        <p class="hint">Spaces become <code>_</code> in the result, so don't type <code>_</code> as a normal character.</p>
+        <div class="actions">
+          <button type="button" id="encrypt-btn" class="btn btn-primary">Encrypt</button>
+          <button type="button" id="decrypt-btn" class="btn btn-secondary">Decrypt</button>
+        </div>
+      </div>
+
+      <div class="pane pane-result">
+        <div class="pane-header">
+          <label class="label" for="output">Result</label>
+          <button type="button" id="copy-btn" class="btn-link">Copy</button>
+        </div>
+        <textarea id="output" rows="7" readonly placeholder="Your result appears here"></textarea>
+      </div>
+    </section>
+
+    <p id="error" class="error" role="alert" aria-live="polite"></p>
+  </main>
+
+  <footer class="page-footer">
+    Built by Ezzeldin Moussa, Dorcas Bwenge Gaju and Sharmin Zaman for CSC 38000, The City College of New York.
+  </footer>
+
+  <script src="cipher.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
