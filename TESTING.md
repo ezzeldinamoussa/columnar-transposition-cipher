@@ -18,6 +18,8 @@ and fixed columns modes.
 | 6 - Empty Message | Empty | CAT | Validate input | Pass |
 | 7 - Invalid Columns | HELLO | 0 | Validate input | Pass |
 | 8 - Empty Keyword | HELLO | Empty | Validate input | Pass |
+| 9 - Longer Keyword | COMPUTER SECURITY IS IMPORTANT! | ENCRYPTION | MUMCE_!R_AOCISST_INTTRPRPEYTUIO | Pass |
+
 
 ## Testing Evidence
 
@@ -101,6 +103,16 @@ and fixed columns modes.
 
 <img width="987" height="794" alt="Screenshot 2026-12-07 at 11 05 57 PM" src="https://github.com/user-attachments/assets/0e3aa7ac-c491-4358-96a7-4cb6d5bc261b" />
 
+### Test 9: Longer Keyword Mode
+
+**Encryption:**
+
+<img width="986" height="746" alt="Screenshot 2026-12-07 at 11 44 52 PM" src="https://github.com/user-attachments/assets/dfa7ff30-002d-48f4-b0dd-e863a7e8f80a" />
+
+**Decryption:**
+
+<img width="984" height="738" alt="Screenshot 2026-12-07 at 11 44 18 PM" src="https://github.com/user-attachments/assets/af8d1e96-2e4f-4954-ab29-8faafbb5cfe6" />
+
 ## Conclusion
 
-All eight test cases passed successfully. The application correctly encrypted and decrypted messages using both keyword and fixed columns modes. It also handled spaces, repeated keyword letters, special characters, and invalid inputs.
+All nine test cases passed successfully. The application correctly encrypted and decrypted messages using both keyword and fixed columns modes. It also handled spaces, repeated keyword letters, special characters, and invalid inputs.
