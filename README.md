@@ -44,6 +44,7 @@ No installation needed. Download or clone the repo and open `index.html` in a br
 - `style.css`: styling
 - `cipher.js`: encryption and decryption logic
 - `app.js`: connects the page to the cipher
+- `TESTING.md`: test cases and results
 
 ## Team contributions
 
