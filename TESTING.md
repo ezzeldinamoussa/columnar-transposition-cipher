@@ -13,8 +13,8 @@ and fixed columns modes.
 | 1 - Keyword | Hello | CAT | eoHll | Pass |
 | 2 - Fixed Columns | HELLO | 3 | HLEOL | Pass |
 | 3 - Spaces | HELLO WORLD | CAT | EOODHLWLL_R | Pass |
-| 4 - Repeated Letters | HELLO | APPLE | HOELL | Pass |
-| 5 - Special Characters | HELLO123! | CAT | EO2HL1L3! | Pass |
+| 4 - Repeated Letters | HELLO | APPLE | HOLEL | Pass |
+| 5 - Special Characters | HELLO123! | CAT | EO3HL2L1! | Pass |
 | 6 - Empty Message | Empty | CAT | Validate input | Pass |
 | 7 - Invalid Columns | HELLO | 0 | Validate input | Pass |
 | 8 - Empty Keyword | HELLO | Empty | Validate input | Pass |
