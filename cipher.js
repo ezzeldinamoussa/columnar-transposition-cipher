@@ -24,19 +24,22 @@ function readPositions(len, order) {
   return positions;
 }
 
-// Encrypt: spaces become "_", then read the columns out in order.
+// Encrypt: by default spaces become "_". With ignoreSpaces, all whitespace is
+// removed instead and "_" is an ordinary character. Then read the columns out.
 // [...text] splits by code point so characters like emoji stay whole.
-function encrypt(text, order) {
-  const chars = [...text.replace(/ /g, "_")];
+function encrypt(text, order, ignoreSpaces) {
+  const chars = [...(ignoreSpaces ? text.replace(/\s/g, "") : text.replace(/ /g, "_"))];
   return readPositions(chars.length, order).map((i) => chars[i]).join("");
 }
 
 // Decrypt: the k-th ciphertext character goes back to the k-th read position,
-// which refills the columns. Then "_" turns back into spaces.
-function decrypt(text, order) {
-  const chars = [...text];
+// which refills the columns. By default "_" then turns back into spaces.
+// With ignoreSpaces, whitespace is removed first and nothing is turned back.
+function decrypt(text, order, ignoreSpaces) {
+  const chars = [...(ignoreSpaces ? text.replace(/\s/g, "") : text)];
   const positions = readPositions(chars.length, order);
   const result = [];
   for (let k = 0; k < chars.length; k++) result[positions[k]] = chars[k];
-  return result.join("").replace(/_/g, " ");
+  const plain = result.join("");
+  return ignoreSpaces ? plain : plain.replace(/_/g, " ");
 }

@@ -14,18 +14,23 @@ A transposition cipher keeps every character of the message but rearranges their
 - **Keyword columnar:** the message is written in rows under a keyword (one column per letter), and the columns are read out in the alphabetical order of the keyword's letters. If the keyword repeats a letter, those columns are read left to right.
 - **Fixed columns:** the message is written in rows with a chosen number of columns and read straight down each column, left to right.
 
-Spaces are treated as characters and shown as `_`, so decryption restores the original words.
+By default, spaces are treated as characters and shown as `_`, so decryption restores the original words.
+With the **Ignore spaces** option on, spaces, tabs and line breaks are removed before encrypting and `_` is a normal character.
+The ciphertext then has no record of where the spaces were, so decrypted text comes back without them.
+
 No padding is added: the last row is left short, and decryption uses the message length to work out which columns are shorter.
 
 ## How to use
 
 1. Pick a mode.
-2. Type your message.
-3. Enter a keyword (keyword mode: at least 2 letters A–Z; other characters are ignored)
-   or a number of columns (fixed mode: at least 2, and fewer than the number of characters in the message).
-4. Click **Encrypt** or **Decrypt**.
+2. Optionally tick **Ignore spaces**.
+3. Type your message.
+4. Enter a keyword (keyword mode: at least 2 letters A to Z; other characters are ignored)
+   or a number of columns (fixed mode: at least 2, and fewer than the number of characters in the message;
+   spaces don't count when **Ignore spaces** is on).
+5. Click **Encrypt** or **Decrypt**.
 
-Note: `_` stands for a space, so it can't be used in a message you encrypt.
+Note: unless **Ignore spaces** is on, `_` stands for a space, so it can't be used in a message you encrypt.
 If your settings would leave the message unchanged (for example, as many columns as characters),
 the app shows an error instead of a result.
 

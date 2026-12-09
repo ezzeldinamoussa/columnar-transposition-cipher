@@ -259,6 +259,31 @@ textarea:focus {
   outline-offset: 2px;
 }
 
+/* ---------- Ignore spaces option ---------- */
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--pen);
+  cursor: pointer;
+}
+
+.checkbox input:focus-visible {
+  outline: 2px solid var(--pen);
+  outline-offset: 2px;
+}
+
 /* ---------- Buttons ---------- */
 
 .actions {

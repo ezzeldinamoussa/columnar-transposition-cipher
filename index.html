@@ -22,15 +22,23 @@
 
   <main class="tool">
     <section class="settings" aria-label="Settings">
-      <fieldset class="field">
-        <legend class="label">Mode</legend>
-        <div class="segmented">
-          <input type="radio" id="mode-keyword" name="mode" value="keyword" checked>
-          <label for="mode-keyword">Keyword</label>
-          <input type="radio" id="mode-fixed" name="mode" value="fixed">
-          <label for="mode-fixed">Fixed columns</label>
-        </div>
-      </fieldset>
+      <div>
+        <fieldset class="field">
+          <legend class="label">Mode</legend>
+          <div class="segmented">
+            <input type="radio" id="mode-keyword" name="mode" value="keyword" checked>
+            <label for="mode-keyword">Keyword</label>
+            <input type="radio" id="mode-fixed" name="mode" value="fixed">
+            <label for="mode-fixed">Fixed columns</label>
+          </div>
+        </fieldset>
+
+        <label class="checkbox" for="ignore-spaces">
+          <input type="checkbox" id="ignore-spaces"> Ignore spaces
+        </label>
+        <p class="hint" id="spaces-kept-hint">Off: spaces are kept. They show as <code>_</code> in the result and turn back into spaces when you decrypt.</p>
+        <p class="hint hidden" id="spaces-ignored-hint">On: spaces and line breaks are removed before encrypting, so they won't come back when you decrypt.</p>
+      </div>
 
       <div class="field" id="keyword-group">
         <label class="label" for="keyword">Keyword</label>
@@ -41,7 +49,7 @@
       <div class="field hidden" id="columns-group">
         <label class="label" for="columns">Number of columns</label>
         <input type="number" id="columns" min="2" value="4">
-        <p class="hint">Columns are read left to right. Use at least 2, and fewer than the number of characters in your message (spaces count).</p>
+        <p class="hint">Columns are read left to right. Use at least 2, and fewer than the number of characters in your message (spaces count unless Ignore spaces is on).</p>
       </div>
     </section>
 
@@ -50,7 +58,7 @@
         <label class="label" for="message">Message</label>
         <textarea id="message" rows="7" spellcheck="false"
                   placeholder="Type a message to encrypt, or paste one to decrypt"></textarea>
-        <p class="hint">Spaces become <code>_</code> in the result, so don't type <code>_</code> as a normal character.</p>
+        <p class="hint" id="underscore-hint">Spaces become <code>_</code> in the result, so don't type <code>_</code> as a normal character.</p>
         <div class="actions">
           <button type="button" id="encrypt-btn" class="btn btn-primary">Encrypt</button>
           <button type="button" id="decrypt-btn" class="btn btn-secondary">Decrypt</button>
