@@ -19,7 +19,7 @@ and fixed columns modes.
 | 7 - Invalid Columns | HELLO | 0 | Validate input | Pass |
 | 8 - Empty Keyword | HELLO | Empty | Validate input | Pass |
 | 9 - Longer Keyword | COMPUTER SECURITY IS IMPORTANT! | ENCRYPTION | MUMCE_!R_AOCISST_INTTRPRPEYTUIO | Pass |
-
+| 10 - Ignore Spaces | HELLO WORLD | CAT | EORHLODLWL | Pass |
 
 ## Testing Evidence
 
@@ -112,6 +112,16 @@ and fixed columns modes.
 **Decryption:**
 
 <img width="984" height="738" alt="Screenshot 2026-12-07 at 11 44 18 PM" src="https://github.com/user-attachments/assets/af8d1e96-2e4f-4954-ab29-8faafbb5cfe6" />
+
+### Test 10: Ignore Spaces Mode
+
+**Encryption:**
+
+<img width="987" height="753" alt="Screenshot 2026-12-10 at 3 23 07 AM" src="https://github.com/user-attachments/assets/bf193f9d-27d5-4d82-9e1a-6bcd1238b1f5" />
+
+**Decryption:**
+
+<img width="984" height="748" alt="Screenshot 2026-12-10 at 3 23 40 AM" src="https://github.com/user-attachments/assets/86182bbf-9e8a-4a29-8a88-3fb433b27b94" />
 
 ## Conclusion
 
