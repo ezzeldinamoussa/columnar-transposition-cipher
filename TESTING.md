@@ -19,7 +19,7 @@ and fixed columns modes.
 | 7 - Invalid Columns | HELLO | 0 | Validate input | Pass |
 | 8 - Empty Keyword | HELLO | Empty | Validate input | Pass |
 | 9 - Longer Keyword | COMPUTER SECURITY IS IMPORTANT! | ENCRYPTION | MUMCE_!R_AOCISST_INTTRPRPEYTUIO | Pass |
-| 10 - Ignore Spaces | HELLO WORLD | CAT | EORHLODLWL | Pass |
+| 10 - Ignore Spaces | COMPUTER SECURITY IS IMPORTANT! | ENCRYPTION | MRRCCPRS!OUOEMSITYNPITEITUTA | Pass |
 
 ## Testing Evidence
 
