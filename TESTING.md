@@ -125,4 +125,4 @@ and fixed columns modes.
 
 ## Conclusion
 
-All nine test cases passed successfully. The application correctly encrypted and decrypted messages using both keyword and fixed columns modes. It also handled spaces, repeated keyword letters, special characters, and invalid inputs.
+All ten test cases passed successfully. The application correctly encrypted and decrypted messages using both keyword and fixed columns modes. It also handled spaces, repeated keyword letters, special characters, and invalid inputs.
